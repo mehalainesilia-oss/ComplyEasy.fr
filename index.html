@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CompliEasy - Conformité RGPD & Web pour TPE/PME</title>
+    <meta name="description" content="Mettez votre site en conformité visible en 48h. Mentions légales, cookies, formulaires. Sans jargon juridique. Audit gratuit.">
+    
+    <!-- Polices Google Fonts (Inter pour le moderne/tech) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Styles CSS -->
+    <style>
+        :root {
+            /* Palette de couleurs "Confiance & Modernité" */
+            --primary: #0F172A;      /* Bleu nuit profond (Sérieux) */
+            --secondary: #10B981;    /* Vert menthe (Validation/Succès) */
+            --accent: #3B82F6;       /* Bleu tech (Action) */
+            --bg-light: #F8FAFC;     /* Gris très clair (Fond) */
+            --text-dark: #1E293B;    /* Texte principal */
+            --text-light: #64748B;   /* Texte secondaire */
+            --white: #ffffff;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* --- Utilitaires --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary);
+            color: var(--white);
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            background-color: #059669;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .badge {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: var(--secondary);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        h1, h2, h3 {
+            color: var(--primary);
+            line-height: 1.2;
+        }
+
+        /* --- Header --- */
+        header {
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span { color: var(--secondary); }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--secondary); }
+
+        /* --- Hero Section --- */
+        .hero {
+            padding: 160px 0 100px;
+            background: linear-gradient(180deg, var(--bg-light) 0%, var(--white) 100%);
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        /* --- Preuve Sociale / Trust --- */
+        .trust-banner {
+            background-color: var(--white);
+            padding: 40px 0;
+            text-align: center;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .trust-text {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        /* --- Features --- */
+        .features {
+            padding: 100px 0;
+            background-color: var(--white);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--secondary);
+            box-shadow: var(--shadow);
+        }
+
+        .icon-box {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(59, 130, 246, 0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        /* --- Pricing --- */
+        .pricing {
+            padding: 100px 0;
+            background-color: var(--bg-light);
+        }
+
+        .price-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            text-align: center;
+            position: relative;
+            box-shadow: var(--shadow);
+        }
+
+        .price-card.featured {
+            border: 2px solid var(--secondary);
+            transform: scale(1.05);
+            z-index: 2;
+        }
+
+        .price-tag {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 20px 0;
+        }
+
+        .price-tag span {
+            font-size: 1rem;
+            color: var(--text-light);
+            font-weight: 400;
+        }
+
+        .features-list {
+            list-style: none;
+            text-align: left;
+            margin: 30px 0;
+        }
+
+        .features-list li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-dark);
+        }
+
+        .check-icon { color: var(--secondary); }
+
+        /* --- Contact / CTA --- */
+        .cta-section {
+            padding: 100px 0;
+            text-align: center;
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .cta-section h2 { color: var(--white); margin-bottom: 20px; }
+        .cta-section p { color: #cbd5e1; margin-bottom: 40px; max-width: 600px; margin: 0 auto 40px auto; }
+
+        /* --- Footer --- */
+        footer {
+            background: #0f172a;
+            color: #94a3b8;
+            padding: 60px 0 20px;
+            font-size: 0.9rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo { color: var(--white); font-weight: 700; font-size: 1.2rem; margin-bottom: 15px; display: block; }
+        
+        .footer-links h4 { color: var(--white); margin-bottom: 20px; }
+        .footer-links ul { list-style: none; }
+        .footer-links li { margin-bottom: 10px; }
+        .footer-links a { color: #94a3b8; text-decoration: none; }
+        .footer-links a:hover { color: var(--white); }
+
+        .copyright {
+            border-top: 1px solid #334155;
+            padding-top: 20px;
+            text-align: center;
+        }
+
+        /* --- Mobile --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .nav-links { display: none; }
+            .grid-3 { grid-template-columns: 1fr; }
+            .price-card.featured { transform: scale(1); }
+            .footer-grid { grid-template-columns: 1fr; }
+            .hero-buttons { flex-direction: column; }
+            .btn { width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#10B981"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    CompliEasy
+                </a>
+                <div class="nav-links">
+                    <a href="#solutions">Solutions</a>
+                    <a href="#tarifs">Tarifs</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <a href="#contact" class="btn btn-primary" style="padding: 8px 20px; font-size: 0.9rem;">Audit Gratuit</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="badge">Nouveau : Audit vidéo offert</div>
+            <h1>Votre site internet,<br>enfin <span style="color: var(--secondary);">juridiquement fiable</span>.</h1>
+            <p>Ne laissez plus vos formulaires et vos cookies faire fuir vos clients. Nous mettons votre site en conformité visible en 48h chrono.</p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn btn-primary">Demander mon audit gratuit (5 min)</a>
+                <a href="#tarifs" class="btn btn-secondary">Voir les packs</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Section -->
+    <div class="trust-banner">
+        <div class="container">
+            <p class="trust-text">La conformité pour les TPE & PME modernes</p>
+            <!-- Vous ajouterez les logos plus tard -->
+        </div>
+    </div>
+
+    <!-- Features -->
+    <section id="solutions" class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Pourquoi "juste un site" ne suffit plus ?</h2>
+                <p>68% des internautes quittent un site s'ils ne se sentent pas en sécurité.</p>
+            </div>
+            <div class="grid-3">
+                <div class="card">
+                    <div class="icon-box">🛡️</div>
+                    <h3>Évitez les sanctions</h3>
+                    <p>La CNIL ne vise pas que les géants. Un formulaire non conforme suffit pour être alerté. Dormez tranquille.</p>
+                </div>
+                <div class="card">
+                    <div class="icon-box">🤝</div>
+                    <h3>Gagnez la confiance</h3>
+                    <p>Des mentions légales claires et une politique de confidentialité propre rassurent vos gros clients B2B.</p>
+                </div>
+                <div class="card">
+                    <div class="icon-box">⚡</div>
+                    <h3>Zéro effort technique</h3>
+                    <p>On ne vous envoie pas un PDF théorique. On vous livre les textes et les paramétrages prêts à copier-coller.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="tarifs" class="pricing">
+        <div class="container">
+            <div class="section-header">
+                <h2>Des tarifs clairs, sans surprise</h2>
+                <p>Pas de facturation à l'heure. Un forfait, un résultat.</p>
+            </div>
+            <div class="grid-3">
+                <!-- Pack Essentiel -->
+                <div class="price-card">
+                    <h3>Pack Essentiel</h3>
+                    <p>Pour les sites vitrines simples</p>
+                    <div class="price-tag">890€<span> HT</span></div>
+                    <ul class="features-list">
+                        <li><span class="check-icon">✔</span> Mentions légales sur-mesure</li>
+                        <li><span class="check-icon">✔</span> Politique de confidentialité</li>
+                        <li><span class="check-icon">✔</span> Bandeau cookies (validé CNIL)</li>
+                        <li><span class="check-icon">✔</span> Audit visuel des formulaires</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-secondary" style="width: 100%">Choisir ce pack</a>
+                </div>
+
+                <!-- Pack Pro -->
+                <div class="price-card featured">
+                    <div class="badge" style="position: absolute; top: -12px; left: 50%; transform: translateX(-50%);">Le plus populaire</div>
+                    <h3>Pack Pro</h3>
+                    <p>Pour PME & génération de leads</p>
+                    <div class="price-tag">1 490€<span> HT</span></div>
+                    <ul class="features-list">
+                        <li><span class="check-icon">✔</span> <strong>Tout le pack Essentiel</strong></li>
+                        <li><span class="check-icon">✔</span> Mise en conformité formulaires</li>
+                        <li><span class="check-icon">✔</span> Registre des traitements (base)</li>
+                        <li><span class="check-icon">✔</span> Gestion des sous-traitants</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary" style="width: 100%">Démarrer maintenant</a>
+                </div>
+
+                <!-- Pack Sur Mesure -->
+                <div class="price-card">
+                    <h3>Premium / E-commerce</h3>
+                    <p>Pour boutiques & sites complexes</p>
+                    <div class="price-tag">Sur devis</div>
+                    <ul class="features-list">
+                        <li><span class="check-icon">✔</span> CGV E-commerce blindées</li>
+                        <li><span class="check-icon">✔</span> Audit tunnel de vente</li>
+                        <li><span class="check-icon">✔</span> Gestion des comptes clients</li>
+                        <li><span class="check-icon">✔</span> Support DPO dédié</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-secondary" style="width: 100%">Nous contacter</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section id="contact" class="cta-section">
+        <div class="container">
+            <h2>Prêt à sécuriser votre business ?</h2>
+            <p>Obtenez votre audit gratuit. Pas d'automatisme, un vrai consultant regarde votre site.</p>
+            
+            <div style="background: white; padding: 40px; border-radius: 12px; max-width: 600px; margin: 0 auto; box-shadow: 0 10px 25px rgba(0,0,0,0.1);">
+                <form action="mailto:contact@complieasy.fr" method="POST" enctype="text/plain" style="text-align: left;">
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; color: var(--text-dark); margin-bottom: 8px; font-weight: 500;">Votre site web</label>
+                        <input type="text" name="website" placeholder="www.votre-entreprise.com" style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 6px;" required>
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; color: var(--text-dark); margin-bottom: 8px; font-weight: 500;">Email professionnel</label>
+                        <input type="email" name="email" placeholder="vous@entreprise.com" style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 6px;" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Recevoir mon audit gratuit</button>
+                    <p style="font-size: 0.8rem; color: #94a3b8; margin-top: 15px; text-align: center; margin-bottom: 0;">En cliquant, vous acceptez notre politique de confidentialité (promis, elle est clean).</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="#" class="footer-logo">CompliEasy</a>
+                    <p>La conformité web rendue simple et visible pour les entreprises ambitieuses.</p>
+                    <p style="margin-top: 20px;">contact@complieasy.fr</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Entreprise</h4>
+                    <ul>
+                        <li><a href="#solutions">À propos</a></li>
+                        <li><a href="#tarifs">Nos tarifs</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Légal</h4>
+                    <ul>
+                        <li><a href="#">Mentions légales</a></li>
+                        <li><a href="#">Politique de confidentialité</a></li>
+                        <li><a href="#">Cookies</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2026 CompliEasy. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script Smooth Scroll -->
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
